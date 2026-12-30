@@ -1,0 +1,14 @@
+{
+  "name": "agentsync-local-prototype",
+  "version": "0.1.0",
+  "description": "Switch hosts between Codex and Gemini in one local chat using existing CLI sign-ins.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/providers.test.mjs test/ui-server.test.mjs",
+    "check": "node check.mjs"
+  }
+}

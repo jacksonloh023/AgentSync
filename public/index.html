@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f4">
+  <title>AgentSync · Team chat</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <defs>
+      <linearGradient id="blue" x1="0" y1=".2" x2=".9" y2="1">
+        <stop stop-color="#32c6ef"/><stop offset=".48" stop-color="#426ff7"/><stop offset="1" stop-color="#9e62eb"/>
+      </linearGradient>
+      <linearGradient id="green" x1="0" y1="0" x2=".85" y2="1">
+        <stop stop-color="#21a794"/><stop offset="1" stop-color="#075d55"/>
+      </linearGradient>
+      <symbol id="logo" viewBox="0 0 36 36">
+        <g fill="none" stroke-width="5.5" stroke-linecap="round">
+          <path stroke="#182b28" d="M4 20.6 11 8.4c2.9-5.1 10.1-5.1 13 0l3.3 5.7M32 15.4 25 27.6c-2.9 5.1-10.1 5.1-13 0l-3.3-5.7"/>
+          <path stroke="#08a184" d="m13.9 22.1 8.2-8.2"/>
+        </g>
+      </symbol>
+      <symbol id="codex" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="12" fill="url(#green)"/>
+        <path d="m10.8 13.5 7 6.6-7 6.5m9.2-.3h9" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="gemini" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="12" fill="#edf0ff"/>
+        <path d="M20 4.3Q21 19 35.7 20 21 21 20 35.7 19 21 4.3 20 19 19 20 4.3Z" fill="url(#blue)"/>
+      </symbol>
+      <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="bubble" viewBox="0 0 24 24"><path d="M20.5 11.3a8.6 8.6 0 0 1-8.8 8.4c-1.5 0-2.7-.2-3.8-.7l-5 1.3 1.4-4.7A8.4 8.4 0 0 1 3 11.3a8.8 8.8 0 0 1 17.5 0Z"/><path d="M8 10h7.5M8 13.8h4.5"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+      <symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 5.5c0-1.3-.7-2-2-2h-8c-1.3 0-2 .7-2 2v8c0 1.3.7 2 2 2"/></symbol>
+      <symbol id="done" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.4L19 7"/></symbol>
+      <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8.4 8.4 0 1 0-1 6M20 5v5h-5"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.4c2.3 1.7 4.8 2.6 8 3v6.3c0 4.1-3.5 7.7-8 9.8-4.5-2.1-8-5.7-8-9.8V5.4c3.2-.4 5.7-1.3 8-3Z"/><path d="m8.5 11.7 2.3 2.3 4.8-4.7"/></symbol>
+      <symbol id="plan" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="17" rx="2.5"/><rect x="9" y="2" width="6" height="5" rx="1.4" fill="white"/><path d="M8.5 12h7M8.5 16h4"/></symbol>
+      <symbol id="compare" viewBox="0 0 24 24"><path d="M4 8h16l-4.5-4.5M20 16H4l4.5 4.5"/></symbol>
+      <symbol id="idea" viewBox="0 0 24 24"><path d="M9 17c0-3.2-3.4-3.5-3.4-8.2A6.4 6.4 0 0 1 12 2.5a6.4 6.4 0 0 1 6.4 6.3c0 4.7-3.4 5-3.4 8.2ZM10 21h4"/></symbol>
+      <symbol id="warning" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16v.2"/></symbol>
+      <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.1c0-3.4 5.4-3.3 5.4 0 0 2.4-2.7 2.2-2.7 4.3M12 16.7v.1"/></symbol>
+    </defs>
+  </svg>
+
+  <aside class="sidebar" aria-label="Team controls">
+    <div class="side-head">
+      <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>AgentSync</div>
+      <button id="new" class="outlined"><svg class="icon"><use href="#add"/></svg> New chat</button>
+    </div>
+    <div class="team">
+      <h2 id="host-title">Choose host</h2>
+      <div class="choices" role="group" aria-labelledby="host-title">
+        <button class="choice" id="host-codex" aria-pressed="true" disabled>
+          <svg class="avatar" aria-hidden="true"><use href="#codex"/></svg>
+          <span class="who"><strong>Codex</strong><span class="status">Checking</span></span>
+          <span class="indicator" aria-hidden="true"></span>
+        </button>
+        <button class="choice" id="host-gemini" aria-pressed="false" disabled>
+          <svg class="avatar" aria-hidden="true"><use href="#gemini"/></svg>
+          <span class="who"><strong>Gemini</strong><span class="status">Checking</span></span>
+          <span class="indicator" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="side-note">Switch hosts anytime. The current turn will finish first.</p>
+    </div>
+    <div class="side-bottom">
+      <div class="plan-title"><svg class="icon"><use href="#shield"/></svg>Subscription only</div>
+      <p class="side-note">Uses your plan allowances. No API keys.</p>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <h1><svg class="icon"><use href="#bubble"/></svg>Team chat</h1>
+      <div class="header-tools">
+        <button id="connections" title="View connection details" aria-haspopup="dialog"><span class="status">Checking agents</span></button>
+        <button class="square" id="help" aria-label="How it works" title="How it works" aria-haspopup="dialog"><svg class="icon"><use href="#question"/></svg></button>
+      </div>
+    </header>
+    <section class="thread" id="thread" tabindex="0" aria-label="Conversation">
+      <section class="welcome wrap" id="welcome">
+        <div class="illustration" aria-hidden="true">
+          <svg class="bridge" viewBox="0 0 252 105">
+            <path d="M93 29q33-20 66 0M159 76q-33 20-66 0" stroke="#8b9a9a" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 4" fill="none"/>
+            <path d="m156 22 4 8-9 1M96 83l-4-8 9-1" fill="none" stroke="#8b9a9a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+            <path d="M27 14q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8Z" fill="#6bbcac"/>
+            <path d="M224 65q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10Z" fill="#92aaf6"/>
+            <circle cx="223" cy="32" r="2.2" fill="#adc5df"/><circle cx="32" cy="76" r="2" fill="#b0d1cb"/>
+          </svg>
+          <span class="tile first"><svg><use id="first-logo" href="#codex"/></svg></span>
+          <span class="tile second"><svg><use id="second-logo" href="#gemini"/></svg></span>
+        </div>
+        <h2>What should we work on?</h2>
+        <p id="sequence">Codex leads, Gemini reviews, and Codex wraps up.</p>
+        <div class="examples">
+          <button data-example="Plan a simple habit tracker I can build in a weekend. Agree on the three most useful features and give me a two-day build plan.">
+            <svg class="icon"><use href="#plan"/></svg><span>Plan a weekend app</span><svg class="icon diagonal"><use href="#diag"/></svg>
+          </button>
+          <button data-example="Compare SQLite and PostgreSQL for a small inventory app. Discuss where each might fail, then recommend one for a team of five.">
+            <svg class="icon"><use href="#compare"/></svg><span>Compare databases</span><svg class="icon diagonal"><use href="#diag"/></svg>
+          </button>
+          <button data-example="Brainstorm three ways to simplify my weekly planning. Challenge the ideas and turn the best one into a concrete routine.">
+            <svg class="icon"><use href="#idea"/></svg><span>Improve my workflow</span><svg class="icon diagonal"><use href="#diag"/></svg>
+          </button>
+        </div>
+      </section>
+      <div id="messages" class="wrap" role="log" aria-label="Chat messages" aria-relevant="additions"></div>
+    </section>
+    <div class="composer wrap">
+      <button class="square jump" id="jump" hidden aria-label="Scroll to latest message"><svg class="icon"><use href="#arrow"/></svg></button>
+      <div id="notice" class="notice" role="alert" hidden>
+        <svg class="icon"><use href="#warning"/></svg>
+        <span id="notice-text"></span>
+        <button id="notice-detail">Setup</button>
+        <button id="recheck">Check again</button>
+        <button id="resume" hidden>Resume</button>
+        <button class="square" id="dismiss" aria-label="Dismiss alert"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <form id="composer">
+        <label for="text" class="sr-only">Message both agents</label>
+        <textarea id="text" placeholder="Give your team a task…" maxlength="6000" rows="2" required></textarea>
+        <div class="compose-bottom">
+          <div id="activity" role="status">
+            <span class="pulse" hidden></span>
+            <svg class="host-icon" aria-hidden="true"><use id="host-logo" href="#codex"/></svg>
+            <span id="activity-text">Codex is hosting</span>
+          </div>
+          <span id="counter" hidden></span>
+          <button id="send" class="primary" type="submit" title="Send (Enter)" aria-label="Send message" disabled><svg class="icon"><use href="#arrow"/></svg></button>
+          <button id="stop" class="primary" type="button" hidden><span></span>Stop</button>
+        </div>
+      </form>
+      <p class="caption">Both agents receive your messages. Chat history is saved locally.</p>
+    </div>
+  </main>
+  <dialog aria-labelledby="dialog-title" id="dialog">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button id="close-dialog" class="square" aria-label="Close dialog"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <section id="details" hidden>
+      <div id="agents-info"></div>
+      <p id="detail-note">Check the official clients after signing in. No API keys are needed.</p>
+      <button id="check" class="outlined"><svg class="icon"><use href="#refresh"/></svg><span>Check connections</span></button>
+    </section>
+    <section id="guide" hidden>
+      <h3>One message, three turns</h3>
+      <p>The host starts, the other agent responds, and the current host gives the final answer. You can stop at any time.</p>
+      <h3>Change the host</h3>
+      <p>Choose either agent. A turn already in progress finishes first. Your conversation stays together.</p>
+      <h3>Subscriptions and privacy</h3>
+      <p>Each turn uses the corresponding plan allowance. Both clients receive recent messages. Keep secrets out of chat. Gemini credit overages are off for these turns. Codex follows your ChatGPT credit settings.</p>
+      <p>Press Enter to send or Shift + Enter for a new line. New chat clears this local conversation.</p>
+    </section>
+    <section id="confirm" hidden>
+      <p>This clears the current chat on this device. You can't undo it.</p>
+      <div class="actions">
+        <button class="outlined" id="cancel">Cancel</button>
+        <button class="primary" id="clear">Start new chat</button>
+      </div>
+    </section>
+  </dialog>
+  <span id="live" aria-live="polite" class="sr-only"></span>
+  <noscript>Enable JavaScript to use the local workspace.</noscript>
+</body>
+</html>
