@@ -80,13 +80,28 @@ All authorized tabs share one room at `127.0.0.1:47831`. Each server start creat
 
 | Symptom | What to do |
 | --- | --- |
-| **Setup needed** | Check the paths above and run `node check.mjs` from the project folder. Inspect `codex login status`, `agy login --status`, `agy usage` and `agy models` locally. Keep account details private. |
+| **Setup needed** | [Check installation paths offline](#check-installation-paths-offline) first. If the files exist, check `codex login status`, `agy login --status`, `agy usage` and `agy models` locally. Keep account details private. |
 | Google Cloud or Enterprise profile detected | Select a personal plan in Antigravity's account settings, then choose **Check again**. |
 | **Disconnected** or closed tab | With the server still running, open `%LOCALAPPDATA%\AgentSync\Open AgentSync.html` in File Explorer. The bare address cannot unlock the room. Check the last saved message before resending. |
 | Port 47831 is occupied | A second launch stops without opening a browser. Reopen the existing room or close the old server before starting again. |
 | Exchange paused | Fix the connection or wait for quota to reset. Select **Check again**, then **Resume** once both agents are ready. |
 
 Closing a browser tab leaves the server running. To shut it down, press **Ctrl+C** in its terminal or double-click **Stop AgentSync.cmd**.
+
+### Check installation paths offline
+
+If `codex` or `agy` works in a terminal but AgentSync says **Setup needed**, open PowerShell as the same Windows user who starts AgentSync. This check looks for the three files in the [setup table](#set-up-on-windows). It runs no client and sends no prompt.
+
+```powershell
+[pscustomobject]@{
+    Node   = Test-Path -LiteralPath "$env:ProgramFiles\nodejs\node.exe" -PathType Leaf
+    Codex  = Test-Path -LiteralPath "$env:LOCALAPPDATA\Programs\OpenAI\Codex\bin\codex.exe" -PathType Leaf
+    Gemini = Test-Path -LiteralPath "$env:LOCALAPPDATA\agy\bin\agy.exe" -PathType Leaf
+}
+```
+
+- **Example — Node True, Codex False, Gemini True.** Check the Codex installation first. Windows may find another copy on `PATH` while AgentSync cannot see the file it needs. Check the official install location and file access for this user, then restart AgentSync. Signing in again cannot fix a missing file.
+- **All three True.** The files exist. To check client readiness and sign-in with the same Node executable as the launcher, run `& "$env:ProgramFiles\nodejs\node.exe" .\check.mjs` in PowerShell from the project folder. This separate step can contact the providers. Keep the results private.
 
 ## Development
 
