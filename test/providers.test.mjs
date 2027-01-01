@@ -106,6 +106,24 @@ test('only completed public responses are returned, failures do not expose diagn
     e=>e.message.includes('billing') && !e.message.includes('private-name'));
 });
 
+test('a clean CLI exit still requires a completed turn with a usable answer', () => {
+  const reply = (id, ...events) => readReply(id, ok(events.map(e => JSON.stringify(e)).join('\n')));
+  const message = text => ({type:'item.completed', item:{type:'agent_message', text}});
+  const done = {type:'turn.completed'};
+  const success = response => ({event:'result', result:{status:'SUCCESS', response}});
+  const incomplete = /did not complete the request/;
+
+  // A completed message can arrive before the client finishes the turn.
+  assert.throws(() => reply('codex', message('draft')), incomplete);
+  assert.throws(() => reply('codex', done), incomplete);
+  for (const answer of [undefined, null, 42, '', ' \t\n']) {
+    assert.throws(() => reply('codex', message(answer), done), incomplete);
+    assert.throws(() => reply('gemini', success(answer)), incomplete);
+  }
+  assert.equal(reply('codex', message(' done '), done), 'done');
+  assert.equal(reply('gemini', success(' done ')), 'done');
+});
+
 test('mixed failures, duplicate success and malformed reply streams fail closed',()=>{
   const message = {type:'item.completed',item:{type:'agent_message',text:'draft'}};
   const done = {type:'turn.completed'};

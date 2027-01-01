@@ -10,7 +10,7 @@ Use Node.js 22 or newer. From the repository root, run the built-in test runner.
 node --test test/providers.test.mjs test/ui-server.test.mjs
 ```
 
-Expect 26 passes, zero failures and zero skips. Three HTTP cases need an available IPv4 loopback listener. One storage case needs a temporary directory that permits hard links. Check the skipped count even when the runner exits successfully. To focus on one area, pass a single test file.
+Expect 27 passes, zero failures and zero skips. Three HTTP cases need an available IPv4 loopback listener. One storage case needs a temporary directory that permits hard links. Check the skipped count even when the runner exits successfully. To focus on one area, pass a single test file.
 
 | Test file | Where to add a regression case |
 | --- | --- |

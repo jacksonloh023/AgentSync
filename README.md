@@ -94,14 +94,14 @@ Run these commands from the project folder. No install step is required for the 
 
 | Command | Purpose |
 | --- | --- |
-| `node --test test/providers.test.mjs test/ui-server.test.mjs` | Run all 26 offline tests with simulated clients. |
+| `node --test test/providers.test.mjs test/ui-server.test.mjs` | Run the full offline suite with simulated clients. |
 | `node server.mjs` | Start the room and print the private launch file path. |
 | `node server.mjs --stop` | Request shutdown by removing the launch file. |
 | `node check.mjs` | Check client readiness without a model prompt. |
 | `node check.mjs --live` | Request one short reply from each ready client using plan allowance. |
 | `node live-test.mjs --live` | Exercise a three-turn handoff using plan allowance and an isolated in-memory chat. |
 
-The offline suite passed on Windows with Node.js 24.21.0, with 26 passing and no skips. This covers simulated clients, room storage, host changes and HTTP requests. It does not verify live accounts, provider billing or browser behavior. See [the test guide](CONTRIBUTING.md#run-the-offline-tests).
+The offline suite covers simulated clients, room storage, host changes and HTTP requests. It does not verify live accounts, provider billing or browser behavior. See [the test guide](CONTRIBUTING.md#run-the-offline-tests) for the expected count and prerequisites.
 
 ## Proposed roadmap
 
